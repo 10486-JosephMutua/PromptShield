@@ -1,0 +1,83 @@
+[build-system]
+requires      = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name        = "promptshield-sdk"
+version     = "1.0.1"
+description = "Prompt injection firewall for LLM-powered applications"
+readme      = "README.md"
+license       = "MIT"
+license-files = ["LICENSE"]
+authors     = [{name = "Joseph Mutua", email = "josephmwandikwa95@gmail.com"}]
+keywords    = [
+    "llm", "prompt-injection", "ai-security", "firewall",
+    "langchain", "openai", "fastapi", "flask", "safety",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+   
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.9"
+
+# Core has no hard dependencies — works in lightweight mode out of the box
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+# Full 4-layer detection — recommended for production
+full = [
+    "scikit-learn>=1.3",
+    "numpy>=1.24",
+]
+# FastAPI / Starlette integration
+fastapi = [
+    "fastapi>=0.100",
+    "starlette>=0.27",
+]
+# Flask integration
+flask = [
+    "flask>=2.0",
+]
+# LangChain integration
+langchain = [
+    "langchain>=0.1",
+]
+# Install everything at once
+all = [
+    "scikit-learn>=1.3",
+    "numpy>=1.24",
+    "fastapi>=0.100",
+    "starlette>=0.27",
+    "flask>=2.0",
+]
+
+[project.urls]
+Homepage      = "https://josephmutua.dev"
+Repository    = "https://github.com/10486-JosephMutua/promptshield"
+Documentation = "https://github.com/10486-JosephMutua/promptshield#readme"
+"Bug Tracker" = "https://github.com/10486-JosephMutua/promptshield/issues"
+
+[tool.setuptools.packages.find]
+where   = ["."]
+include = ["promptshield*"]
+
+[tool.setuptools.package-data]
+promptshield = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length    = 100
+target-version = "py39"

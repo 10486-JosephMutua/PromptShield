@@ -1,0 +1,11 @@
+@"
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.db
+.pytest_cache/
+"@ | Out-File -FilePath .gitignore -Encoding UTF8
